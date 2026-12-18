@@ -1,55 +1,57 @@
-# Medical-Agentic-Chatbot
-An Agentic AI Medical Chatbot using RAG, LangGraph, FastAPI, and voice and vision capabilities.
-conda create -n project python=3.11 -y
-conda activate project
-pip install -r requirements.txt
-# MedGuide AI — LangGraph + Pinecone + FastAPI
+# MedGuide AI — Medical Agentic Chatbot
 
-An educational medical assistant with retrieval from the bundled historical Gale Encyclopedia of Medicine (2002, Volume 1 A–B), optional Tavily fallback, image observations, speech input/output, and a vanilla JS web UI.
+An AI-powered medical information assistant built using **LangGraph, Retrieval-Augmented Generation (RAG), FastAPI, Ollama, and FAISS**. The application combines local language model inference with semantic retrieval from medical reference documents to provide contextual, conversational medical information.
 
-## Requirements
-Python 3.11 or 3.12; OpenAI, Pinecone, and Tavily API keys; internet connection. This is a tutorial reference implementation, **not** a clinically validated diagnostic system or HIPAA-compliant deployment.
+> **Disclaimer:** MedGuide AI is an educational information tool, not a medical professional. It does not diagnose conditions, prescribe medications, or replace consultation with a qualified healthcare professional.
 
-## Start
-```bash
-conda create -n project python=3.11 -y
+## Overview
 
-conda activate project
+MedGuide AI is designed to make medical information more accessible through a conversational interface.
 
-pip install -r requirements.txt
+The application uses a Retrieval-Augmented Generation (RAG) pipeline to retrieve relevant information from an indexed medical reference document and provide context-aware responses using a locally hosted Large Language Model (LLM).
 
-add  .env
+The backend is powered by FastAPI, while LangGraph manages the retrieval and response-generation workflow. FAISS enables efficient semantic similarity search over embedded document chunks.
 
-# Edit .env with real API keys
+## Key Features
 
-python ingest.py --pdf data/medical_book.pdf
+- **Conversational Medical Assistant:** Ask medical and health-related questions through a chat interface.
+- **Retrieval-Augmented Generation:** Retrieves relevant passages from an indexed medical knowledge base before generating responses.
+- **Semantic Search:** Uses Sentence Transformers embeddings and FAISS for similarity-based document retrieval.
+- **Local LLM Inference:** Runs Qwen 2.5 through Ollama without requiring a paid LLM API.
+- **LangGraph Workflow:** Organizes retrieval and response generation into a structured graph.
+- **Conversation Memory:** Maintains conversational context and stores chat history using SQLite.
+- **Streaming Responses:** Streams generated answers to the frontend.
+- **Voice Input and Output:** Uses browser speech recognition and speech synthesis where supported.
+- **Interactive Web Interface:** Built with HTML, CSS and JavaScript.
+- **Local Knowledge Base:** Processes PDF documents and builds a searchable FAISS index.
 
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
+## Technology Stack
 
-macOS/Linux: `python3 -m venv .venv && source .venv/bin/activate`, then install and run the same commands.
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| LLM | Qwen 2.5 (0.5B) |
+| LLM Runtime | Ollama |
+| AI Workflow | LangGraph |
+| LLM Integration | LangChain |
+| Embeddings | Sentence Transformers |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Vector Database | FAISS |
+| Backend | FastAPI |
+| Database | SQLite |
+| PDF Processing | PyMuPDF |
+| Frontend | HTML, CSS, JavaScript |
+| Voice | Web Speech API |
 
-Open **http://127.0.0.1:8000**. API documentation: **http://127.0.0.1:8000/docs**. `/api/health` checks configuration. Run `ingest.py` once before chatting; it makes paid embedding calls and creates a Pinecone serverless index. The Pinecone index uses 1536 dimensions for `text-embedding-3-small`. If using a different embedding model, adjust the dimension and use a fresh index.
+## System Architecture
 
-## Structure
-- `app/config.py` — environment and Conda SSL certificate workaround
-- `app/knowledge.py` — Pinecone vector retrieval
-- `app/agent.py` — LangGraph retrieve → route → Tavily (when needed) → answer
-- `app/main.py` — FastAPI, multimodal image observations, Whisper and TTS endpoints
-- `ingest.py` — chunk and embed every readable PDF page
-- `templates/index.html` — UI
-- `static/style.css`, `static/app.js` — styles and browser controls
-- `data/medical_book.pdf` — user-supplied reference PDF
-
-## Troubleshooting
-- **Connecting / checking**: run `uvicorn` and open `/api/health` first. Check browser console and backend terminal.
-- **401**: if `API_TOKEN` is configured, enter it in the UI's API access section. Do not expose this token in a public browser deployment.
-- **502**: inspect backend terminal; verify OpenAI/Pinecone keys, Pinecone service availability, embedding dimension and SSL certificate.
-- **Camera/microphone**: browser permissions and localhost or HTTPS required.
-- **No KB results**: run `python ingest.py` and wait for successful completion; ensure same index and API keys.
-- **Tavily**: optional but needed for external fallback. Without its key, external search is disabled.
-
-## Security and production limitations
-This project is a functional tutorial scaffold, not a production medical device. Before deploying to real patients: replace shared API token with server-side identity/authentication; add database-backed encrypted conversations and retention/deletion controls; enforce request throttling and upload content verification; implement observability, tests, clinically reviewed emergency triage and evaluation; verify licensing to host/index the Gale PDF; obtain privacy/security/legal review; ensure current authoritative clinical references; and secure the deployment behind HTTPS. Do not send identifiable patient data to third-party APIs without appropriate consent and agreements.
-
-The historical book may contain obsolete clinical advice; model instructions do not guarantee safety. Images can be described but cannot confirm or rule out disease. This software does not make diagnoses.
+```mermaid
+flowchart TD
+    A[User] --> B[Web Interface]
+    B --> C[FastAPI Backend]
+    C --> D[LangGraph Workflow]
+    D --> E[Document Retrieval]
+    E --> F[Sentence Transformer Embeddings]
+    F --> G[FAISS Vector Index]
+    G --> H[Relevant Context]
+    H --> I[Q
