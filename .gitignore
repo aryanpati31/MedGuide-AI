@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local chatbot database
+*.db
+*.db-shm
+*.db-wal
+
+# Local Python environments
+.venv/
+
+# Local cache
+__pycache__/

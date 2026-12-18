@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090f1c">
+
+    <title>MedGuide AI | Medical Intelligence</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>MedGuide<span> AI</span></h2>
+                <small>MEDICAL INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <button class="new-chat" id="newChat" type="button">
+            <span>＋</span> New conversation
+        </button>
+
+        <div class="sidebar-section">
+            <p class="section-label">WORKSPACE</p>
+
+            <button class="nav-item active" type="button"
+                    data-view="assistant" aria-current="page">
+                <span>◈</span> AI Assistant
+            </button>
+
+            <button class="nav-item" type="button"
+                    data-view="knowledge">
+                <span>▤</span> Knowledge base
+                <span class="nav-tag">RAG</span>
+            </button>
+
+            <button class="nav-item" type="button"
+                    data-view="capabilities">
+                <span>⌘</span> AI capabilities
+            </button>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">YOUR SPACE</p>
+
+            <button class="nav-item" type="button"
+                    data-view="history">
+                <span>◷</span> Recent conversations
+            </button>
+
+            <button class="nav-item" type="button"
+                    data-view="settings">
+                <span>⚙</span> Settings
+            </button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="profile-avatar">M</div>
+                <div>
+                    <strong>MedGuide User</strong>
+                    <small>Personal workspace</small>
+                </div>
+                <button class="profile-menu" id="profileMenu"
+                        type="button" aria-label="Profile options">•••</button>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-workspace">
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">
+                    WORKSPACE <span>/</span> <span id="breadcrumbCurrent">AI ASSISTANT</span>
+                </div>
+                <h1 id="pageTitle">Medical AI Assistant</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span id="status">Connecting to local AI...</span>
+                </div>
+
+                <div class="topbar-avatar">M</div>
+            </div>
+
+        </header>
+
+
+        <!-- DISCLAIMER -->
+        <div class="notice" id="medicalNotice">
+            <span>ⓘ</span>
+            <p>
+                Educational information only. This assistant does not
+                provide diagnoses or replace professional medical care.
+                For severe or emergency symptoms, contact emergency services.
+            </p>
+        </div>
+
+
+        <!-- ASSISTANT VIEW -->
+        <section class="chat-workspace" id="assistantView">
+
+            <div class="welcome-heading">
+                <div class="welcome-icon">✚</div>
+                <span class="eyebrow">YOUR AI HEALTH KNOWLEDGE COMPANION</span>
+
+                <h2>How can I help you<br><span>understand health today?</span></h2>
+
+                <p>
+                    Ask questions, explore medical concepts, or learn about
+                    health topics using AI-powered knowledge retrieval.
+                </p>
+            </div>
+
+
+            <!-- SUGGESTED QUESTIONS -->
+            <div class="suggestions">
+
+                <button type="button" class="suggestion"
+                        data-prompt="Explain hypertension in simple language.">
+                    <span>♡</span>
+                    <strong>Understand a condition</strong>
+                    <small>Explain hypertension in simple terms</small>
+                </button>
+
+                <button type="button" class="suggestion"
+                        data-prompt="What are the common symptoms of diabetes?">
+                    <span>⌁</span>
+                    <strong>Explore symptoms</strong>
+                    <small>Learn about common symptoms</small>
+                </button>
+
+                <button type="button" class="suggestion"
+                        data-prompt="Explain how the human immune system works.">
+                    <span>✧</span>
+                    <strong>Learn medical science</strong>
+                    <small>Understand how the body works</small>
+                </button>
+
+                <button type="button" class="suggestion"
+                        data-prompt="What is the difference between bacteria and viruses?">
+                    <span>⌬</span>
+                    <strong>Medical concepts</strong>
+                    <small>Compare important medical concepts</small>
+                </button>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div id="messages" class="messages" aria-live="polite">
+
+                <article class="bot">
+                    Hello! I'm MedGuide AI.
+
+                    Ask me a medical education question or describe
+                    your symptoms.
+
+                    I use a local AI model and a historical medical
+                    knowledge base to provide educational information.
+
+                    I cannot provide a confirmed diagnosis.
+                </article>
+
+            </div>
+
+
+            <!-- IMAGE PREVIEW -->
+            <div id="preview" class="image-preview" hidden>
+                <img id="thumbnail" alt="Selected medical image">
+                <button id="remove" type="button">Remove image ×</button>
+            </div>
+
+
+            <!-- CAMERA -->
+            <div class="camera-container">
+                <video id="video" autoplay playsinline hidden></video>
+
+                <div id="cameraActions" hidden>
+                    <button id="snap" type="button">Capture</button>
+                    <button id="closeCamera" type="button">Close camera</button>
+                </div>
+
+                <canvas id="canvas" hidden></canvas>
+            </div>
+
+
+            <!-- COMPOSER -->
+            <form id="chatForm" class="composer">
+
+                <textarea
+                    id="message"
+                    placeholder="Ask MedGuide anything about medical science..."
+                    rows="2"
+                    required
+                    maxlength="4000"
+                    aria-label="Your medical education question"
+                ></textarea>
+
+                <div class="composer-toolbar">
+
+                    <div class="composer-actions">
+
+                        <label class="action" for="image">
+                            ＋ Attach image
+                        </label>
+
+                        <input
+                            id="image"
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden
+                        >
+
+                        <button class="action" id="camera" type="button">
+                            ◉ Camera
+                        </button>
+
+                        <button class="action" id="mic" type="button">
+                            ♩ Voice
+                        </button>
+
+                        <button class="action" id="listen" type="button">
+                            ◖ Read answer
+                        </button>
+
+                    </div>
+
+                    <button id="send" type="submit" class="send-button">
+                        Send <span>↑</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <p class="composer-caption">
+                MedGuide AI can make mistakes. Verify important medical information with a qualified professional.
+            </p>
+
+        </section>
+
+
+        <!-- KNOWLEDGE BASE VIEW -->
+        <section class="chat-workspace secondary-view" id="knowledgeView" hidden>
+            <div class="welcome-heading">
+                <div class="welcome-icon">▤</div>
+                <span class="eyebrow">LOCAL KNOWLEDGE RETRIEVAL</span>
+                <h2>Your medical <span>knowledge base</span></h2>
+                <p>
+                    Explore the local PDF knowledge source used by the
+                    retrieval-augmented generation system.
+                </p>
+            </div>
+
+            <div class="system-card">
+                <div class="card-icon">▤</div>
+                <div>
+                    <strong>Medical_book.pdf</strong>
+                    <p>Historical reference · Gale Encyclopedia of Medicine (2002)</p>
+                </div>
+            </div>
+
+            <p class="composer-caption">
+                This historical document is not a current clinical guideline.
+                Retrieved content should be independently verified.
+            </p>
+        </section>
+
+
+        <!-- CAPABILITIES VIEW -->
+        <section class="chat-workspace secondary-view" id="capabilitiesView" hidden>
+            <div class="welcome-heading">
+                <div class="welcome-icon">✧</div>
+                <span class="eyebrow">PLATFORM FEATURES</span>
+                <h2>AI <span>capabilities</span></h2>
+                <p>Explore the technologies powering MedGuide AI.</p>
+            </div>
+
+            <div class="capability">
+                <span>✓</span>
+                <div>
+                    <strong>Medical Q&A</strong>
+                    <small>Educational responses using a local language model</small>
+                </div>
+            </div>
+
+            <div class="capability">
+                <span>✓</span>
+                <div>
+                    <strong>RAG retrieval</strong>
+                    <small>FAISS-based local document retrieval</small>
+                </div>
+            </div>
+
+            <div class="capability">
+                <span>✓</span>
+                <div>
+                    <strong>Voice input and output</strong>
+                    <small>Browser speech recognition and synthesis</small>
+                </div>
+            </div>
+
+            <div class="capability">
+                <span>○</span>
+                <div>
+                    <strong>Image understanding</strong>
+                    <small>Vision model integration not yet configured</small>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- RECENT CONVERSATIONS VIEW -->
+        <section class="chat-workspace secondary-view" id="historyView" hidden>
+            <div class="welcome-heading">
+                <div class="welcome-icon">◷</div>
+                <span class="eyebrow">YOUR WORKSPACE</span>
+                <h2>Recent <span>conversations</span></h2>
+                <p>
+                    Your saved conversation history will appear here
+                    once the history API is connected.
+                </p>
+            </div>
+
+            <div id="conversationList" class="conversation-list">
+                <p class="composer-caption">No conversations loaded yet.</p>
+            </div>
+        </section>
+
+
+        <!-- SETTINGS VIEW -->
+        <section class="chat-workspace secondary-view" id="settingsView" hidden>
+            <div class="welcome-heading">
+                <div class="welcome-icon">⚙</div>
+                <span class="eyebrow">PREFERENCES</span>
+                <h2>Workspace <span>settings</span></h2>
+                <p>Manage the available local application settings.</p>
+            </div>
+
+            <details class="api-settings" open>
+                <summary>Advanced API access settings</summary>
+
+                <input
+                    id="token"
+                    type="password"
+                    placeholder="API_TOKEN from .env"
+                    autocomplete="off"
+                >
+
+                <p class="composer-caption">
+                    Only enter a token if your backend requires authentication.
+                    Never share your token or commit it to GitHub.
+                </p>
+            </details>
+        </section>
+
+
+    </main>
+
+
+    <!-- RIGHT INFORMATION PANEL -->
+    <aside class="right-panel">
+
+        <div class="panel-heading">
+            <h3>System overview</h3>
+            <span class="live-label">LOCAL</span>
+        </div>
+
+        <div class="system-card">
+            <div class="card-icon">✧</div>
+            <div>
+                <strong>AI Engine</strong>
+                <p>Ollama · Qwen 2.5 1.5B</p>
+            </div>
+            <span class="mini-dot"></span>
+        </div>
+
+        <div class="system-card">
+            <div class="card-icon">◈</div>
+            <div>
+                <strong>Agent workflow</strong>
+                <p>LangGraph</p>
+            </div>
+            <span class="mini-dot"></span>
+        </div>
+
+        <div class="system-card">
+            <div class="card-icon">▤</div>
+            <div>
+                <strong>Knowledge retrieval</strong>
+                <p>FAISS · Local RAG</p>
+            </div>
+            <span class="mini-dot"></span>
+        </div>
+
+        <div class="system-card">
+            <div class="card-icon">◷</div>
+            <div>
+                <strong>Conversation memory</strong>
+                <p>SQLite checkpointing</p>
+            </div>
+            <span class="mini-dot"></span>
+        </div>
+
+
+        <div class="panel-divider"></div>
+
+
+        <div class="panel-heading">
+            <h3>AI capabilities</h3>
+        </div>
+
+        <div class="capability">
+            <span>✓</span>
+            <div>
+                <strong>Medical Q&A</strong>
+                <small>Educational responses</small>
+            </div>
+        </div>
+
+        <div class="capability">
+            <span>✓</span>
+            <div>
+                <strong>Knowledge retrieval</strong>
+                <small>PDF-based context</small>
+            </div>
+        </div>
+
+        <div class="capability">
+            <span>✓</span>
+            <div>
+                <strong>Voice input</strong>
+                <small>Browser speech recognition</small>
+            </div>
+        </div>
+
+        <div class="capability">
+            <span>○</span>
+            <div>
+                <strong>Image analysis</strong>
+                <small>Not yet configured</small>
+            </div>
+        </div>
+
+
+        <div class="safety-card">
+            <span>✚</span>
+            <strong>Medical safety</strong>
+            <p>
+                AI-generated information is educational.
+                It is not a substitute for diagnosis or treatment
+                from a qualified healthcare professional.
+            </p>
+        </div>
+
+
+        <div class="panel-footer">
+            <span>MEDGUIDE AI</span>
+            <small>Built with LangGraph & RAG</small>
+        </div>
+
+    </aside>
+
+</div>
+
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
