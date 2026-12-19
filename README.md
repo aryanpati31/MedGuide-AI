@@ -31,9 +31,13 @@
 
 ### Main Dashboard
 
-<p align="center">
-  <img src="screenshots/medguide-dashboard.png" alt="MedGuide AI Main Dashboard" width="100%">
-</p>
+![MedGuide AI Main Dashboard](./screenshots/medguide-dashboard.png)
+
+### Conversational AI Interface
+
+![MedGuide AI Chat Interface](./screenshots/medguide-chat.png)
+
+---
 
 ### Conversational AI Interface
 
