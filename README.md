@@ -39,11 +39,7 @@
 
 ---
 
-### Conversational AI Interface
 
-<p align="center">
-  <img src="screenshots/medguide-chat.png" alt="MedGuide AI Chat Interface" width="100%">
-</p>
 ## 📌 Overview
 
 **MedGuide AI** is a conversational medical information assistant designed to make reference-based medical information more accessible through an interactive web interface.
