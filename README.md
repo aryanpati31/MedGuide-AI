@@ -27,7 +27,19 @@
 > ⚠️ **Medical Disclaimer:** MedGuide AI is an educational and experimental information tool, not a medical professional. It does not diagnose conditions, prescribe medications, or replace consultation with a qualified healthcare provider.
 
 ---
+## 🖥️ Application Preview
 
+### Main Dashboard
+
+<p align="center">
+  <img src="screenshots/medguide-dashboard.png" alt="MedGuide AI Main Dashboard" width="100%">
+</p>
+
+### Conversational AI Interface
+
+<p align="center">
+  <img src="screenshots/medguide-chat.png" alt="MedGuide AI Chat Interface" width="100%">
+</p>
 ## 📌 Overview
 
 **MedGuide AI** is a conversational medical information assistant designed to make reference-based medical information more accessible through an interactive web interface.
